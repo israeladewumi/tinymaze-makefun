@@ -1,11 +1,10 @@
-import glob,re
-p,=glob.glob('/input/*')
-o=open('/output'+p[6:-2]+'out','w')
-for g in re.split(r'.+ .+\n',open(p).read())[1:]:
- w=g.find('\n')+1
- g=w*'#'+g+w*'#'
- d={g.find('S'):0};q=[*d]
- for x in q:
-  for y in x+1,x-1,x+w,x-w:
-   if g[y]>'#'and y not in d:q+=y,;d[y]=d[x]+1
- print(d.get(g.find('E'),-1),file=o)
+import re, glob
+n, = glob.glob('/input/*')
+out = open(n.replace('in', 'out'), 'w')
+for rows in re.split('.+ .+', open(n).read())[1:]:
+    dist = [-1] * len(rows)
+    dist[rows.find('S')] = 0; queue = [rows.find('S')]
+    for start in queue:
+        for nxt in start + 1, start + rows.find('\n', 1), start - rows.find('\n', 1), start -1:
+            if nxt in range(len(rows)) and rows[nxt]>'#'and dist[nxt] == -1: dist[nxt] = dist[start] + 1; queue.append(nxt)
+    print(dist[rows.find('E')], file=out)
