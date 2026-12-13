@@ -1,6 +1,6 @@
 import glob,re
-p,=glob.glob('/i*/*')
-o=open(p.replace('in','out'),'w')
+p,=glob.glob('/input/*')
+o=open('/output'+p[6:-2]+'out','w')
 for g in re.split(r'.+ .+\n',open(p).read())[1:]:
  w=g.find('\n')+1
  g=w*'#'+g+w*'#'
